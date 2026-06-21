@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>K&K— Image Editor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ── NAV ───────────────────────────────────── -->
+<nav>
+  <div class="logo"><div class="logo-dot"></div>K&K</div>
+
+  <div class="nav-tabs">
+    <button class="nav-tab active" type="button">Edit</button>
+    <button class="nav-tab" type="button">Develop</button>
+    <button class="nav-tab" type="button">Export</button>
+  </div>
+
+  <div class="nav-actions">
+    <button class="nav-btn" id="navFavBtn" type="button">⭐ Favorite</button>
+    <button class="nav-btn primary" id="navSaveBtn" type="button">↓ Export PNG</button>
+  </div>
+</nav>
+
+<!-- ── WORKSPACE ──────────────────────────────── -->
+<div class="workspace">
+
+  <!-- LEFT TOOLBAR -->
+  <div class="tools-bar" role="toolbar" aria-label="Drawing tools">
+    <button class="tool-btn active" title="Select" type="button">↖</button>
+    <button class="tool-btn" title="Crop" type="button">⊡</button>
+    <button class="tool-btn" title="Zoom" type="button">⊕</button>
+    <div class="tools-divider"></div>
+    <button class="tool-btn" title="Rotate" id="tbRotate" type="button">↻</button>
+    <button class="tool-btn" title="Flip" id="tbFlip" type="button">⇔</button>
+    <div class="tools-divider"></div>
+    <button class="tool-btn" title="Zoom in" id="tbZoomIn" type="button">＋</button>
+    <button class="tool-btn" title="Zoom out" id="tbZoomOut" type="button">－</button>
+    <div class="tools-divider" style="margin-top:auto"></div>
+    <button class="tool-btn" title="Reset" id="tbReset" type="button">⊗</button>
+  </div>
+
+  <!-- CANVAS -->
+  <div class="canvas-area">
+
+    <div class="canvas-toolbar">
+      <span class="canvas-toolbar-label">Canvas</span>
+      <div class="toolbar-chip">Zoom <b id="chipZoom">100%</b></div>
+      <div class="toolbar-chip">Rot <b id="chipRot">0°</b></div>
+      <div class="toolbar-chip">FX <b id="chipFx">None</b></div>
+      <div class="toolbar-sep"></div>
+      <div class="toolbar-chip">B <b id="chipBr">100</b> · C <b id="chipCon">100</b></div>
+    </div>
+
+    <div class="canvas-zone">
+      <div class="image-frame" id="imageFrame">
+        <div class="corner-br"></div>
+        <div class="corner-bl"></div>
+
+        <img id="mainImg" class="stage-img" alt="Edited photo">
+
+        <div class="empty-state" id="emptyState">
+          <div class="empty-icon">🖼</div>
+          <h2>No photo loaded</h2>
+          <p>Upload an image to start editing in the browser.</p>
+          <label class="upload-label" for="fileInput">
+            ↑ &nbsp;Upload Photo
+            <input type="file" id="fileInput" accept="image/*" hidden>
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <div class="canvas-status">
+      <div class="status-item">File <span id="statName">—</span></div>
+      <div class="status-item">Size <span id="statSize">—</span></div>
+      <div class="status-item">Dims <span id="statDims">—</span></div>
+      <div class="status-item">Type <span id="statType">—</span></div>
+    </div>
+  </div>
+
+  <!-- RIGHT PANEL -->
+  <aside class="right-panel">
+
+    <!-- EXPOSURE -->
+    <div class="panel-section">
+      <div class="panel-header">
+        <span class="panel-title">Exposure</span>
+        <span class="panel-badge" id="expBadge">100/100</span>
+      </div>
+      <div class="slider-group">
+        <div class="slider-item">
+          <div class="slider-label-row">
+            <span class="slider-label">Brightness</span>
+            <span class="slider-val" id="brVal">100</span>
+          </div>
+          <input type="range" id="sldBr" min="10" max="250" value="100">
+        </div>
+        <div class="slider-item">
+          <div class="slider-label-row">
+            <span class="slider-label">Contrast</span>
+            <span class="slider-val" id="conVal">100</span>
+          </div>
+          <input type="range" id="sldCon" min="10" max="250" value="100">
+        </div>
+        <div class="slider-item">
+          <div class="slider-label-row">
+            <span class="slider-label">Saturation</span>
+            <span class="slider-val" id="satVal">100</span>
+          </div>
+          <input type="range" id="sldSat" min="0" max="300" value="100">
+        </div>
+        <div class="slider-item">
+          <div class="slider-label-row">
+            <span class="slider-label">Hue Shift</span>
+            <span class="slider-val" id="hueVal">0°</span>
+          </div>
+          <input type="range" id="sldHue" min="0" max="360" value="0">
+        </div>
+      </div>
+    </div>
+
+    <!-- DEVELOP -->
+    <div class="panel-section">
+      <div class="panel-header">
+        <span class="panel-title">Develop</span>
+      </div>
+      <div class="effects-grid">
+        <button class="effect-btn" id="btnSepia" type="button"><span class="eff-icon">🟫</span>Sepia</button>
+        <button class="effect-btn" id="btnBW" type="button"><span class="eff-icon">⬛</span>Black &amp; White</button>
+        <button class="effect-btn" id="btnNeg" type="button"><span class="eff-icon">🔄</span>Negative</button>
+        <button class="effect-btn" id="btnBlur" type="button"><span class="eff-icon">💧</span>Soft Focus</button>
+        <button class="effect-btn" id="btnSharp" type="button" style="grid-column:span 2;"><span class="eff-icon">🔷</span>High Contrast Punch</button>
+      </div>
+    </div>
+
+    <!-- HISTOGRAM -->
+    <div class="panel-section">
+      <div class="panel-header">
+        <span class="panel-title">Tone</span>
+      </div>
+      <div class="histogram" id="histogram"></div>
+    </div>
+
+    <!-- FILE INFO -->
+    <div class="panel-section">
+      <div class="panel-header">
+        <span class="panel-title">Frame Data</span>
+      </div>
+      <div class="info-list" id="infoList">
+        <div class="info-row"><span class="info-key">Status</span><span class="info-val">No photo</span></div>
+      </div>
+    </div>
+
+    <!-- FAVORITES -->
+    <div class="panel-section">
+      <div class="panel-header">
+        <span class="panel-title">Favorites</span>
+        <span class="panel-badge" id="favCount">0</span>
+      </div>
+      <div class="fav-strip" id="favStrip">
+        <div class="fav-empty" id="favEmpty">No favorites yet.</div>
+      </div>
+    </div>
+
+    <!-- EXPORT -->
+    <div class="panel-section">
+      <div class="panel-header">
+        <span class="panel-title">Export</span>
+      </div>
+      <div class="export-row">
+        <button class="export-btn" id="btnExport" type="button">↓ Save as PNG</button>
+        <button class="export-btn sec" id="btnReset" type="button">↺ Reset All</button>
+      </div>
+    </div>
+
+  </aside>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
